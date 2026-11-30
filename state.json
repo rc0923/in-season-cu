@@ -1,8 +1,8 @@
 {
   "champion": "CHI",
   "startingChampion": "CAR",
-  "lastUpdated": "2026-11-27",
-  "lastDayTick": "2026-11-29",
+  "lastUpdated": "2026-11-29",
+  "lastDayTick": "2026-11-30",
   "season": "2026-27",
   "seasonEndDate": "2027-04-10",
   "seasonOver": false,
@@ -12,7 +12,7 @@
       "days": 13,
       "reigns": 6,
       "wins": 8,
-      "losses": 7,
+      "losses": 8,
       "streak": 2,
       "teams": [
         {
@@ -29,7 +29,7 @@
           "days": 2,
           "reigns": 1,
           "wins": 1,
-          "losses": 1,
+          "losses": 2,
           "longestStreak": 0,
           "currentStreak": 0
         },
@@ -255,11 +255,11 @@
     },
     {
       "name": "Justin",
-      "days": 15,
+      "days": 16,
       "reigns": 4,
-      "wins": 7,
+      "wins": 8,
       "losses": 7,
-      "streak": 3,
+      "streak": 4,
       "teams": [
         {
           "abbr": "WSH",
@@ -317,12 +317,12 @@
         },
         {
           "abbr": "CHI",
-          "days": 11,
+          "days": 12,
           "reigns": 2,
-          "wins": 5,
+          "wins": 6,
           "losses": 2,
-          "longestStreak": 3,
-          "currentStreak": 3
+          "longestStreak": 4,
+          "currentStreak": 4
         },
         {
           "abbr": "CGY",
@@ -568,6 +568,14 @@
       "home": "CHI",
       "score": "1-2",
       "nhlGameId": "2026020411"
+    },
+    {
+      "num": 30,
+      "date": "2026-11-29",
+      "visitor": "MIN",
+      "home": "CHI",
+      "score": "2-3",
+      "nhlGameId": "2026020428"
     }
   ]
 }
