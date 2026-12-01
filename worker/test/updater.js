@@ -1,6 +1,6 @@
 /**
  * Replays the 2026-27 season's opening month through the real cup updater
- * (.github/scripts/update-state.js) on the workflow's actual cron schedule,
+ * (.github/scripts/catch-up.js driving update-state.js) on the workflow's cron schedule,
  * against a mock NHL schedule server that releases each final score at a
  * chosen moment. Asserts the counts the league's spreadsheet holds.
  *
@@ -9,8 +9,10 @@
  *             as happened; this is the case that misplaced a day
  *   prompt  - every game is final before the midnight run
  *   late    - every game finishes after the midnight run (worst case)
- * Correct counting must not depend on when a game happens to end, so all
- * three modes must produce identical results.
+ *   dropped - GitHub-style scheduling: one run a day, hours late, and every
+ *             third day no run at all, so a game's own date can pass unseen
+ * Correct counting must not depend on when a game ends or when the bot gets
+ * to run, so every mode must produce identical results.
  */
 const http = require('http');
 const fs = require('fs');
@@ -18,8 +20,8 @@ const os = require('os');
 const path = require('path');
 const { spawn } = require('child_process');
 
-const UPDATER = process.env.ISC_UPDATER
-  ?? path.resolve(__dirname, '..', '..', '.github', 'scripts', 'update-state.js');
+const CATCH_UP = process.env.ISC_CATCH_UP
+  ?? path.resolve(__dirname, '..', '..', '.github', 'scripts', 'catch-up.js');
 
 const ROSTERS = {
   Brendan: ['CAR', 'MIN', 'MTL', 'NJD', 'SJS', 'CBJ', 'DET', 'VAN'],
@@ -84,9 +86,16 @@ const addDays = (d, n) => {
 };
 const at = (date, hourUtc) => new Date(`${date}T${String(hourUtc).padStart(2, '0')}:00:00Z`).getTime();
 const etDate = ms => new Date(ms).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
-const utcDate = ms => new Date(ms).toISOString().slice(0, 10);
 
 // ── mock schedule server ──────────────────────────────────────────────────────
+
+// UTC hours the workflow actually gets to run on a given day.
+function runHours(mode, date) {
+  if (mode !== 'dropped') return [4, 7, 10, 13, 16, 19];
+  if (date === SIM_END) return [16];   // end on a run so the day count is complete
+  const dayIndex = Math.round((new Date(date) - new Date(SIM_START)) / 86400000);
+  return dayIndex % 3 === 2 ? [] : [16];
+}
 
 function finalAt(game, mode) {
   const late = mode === 'late' || (mode === 'real' && game.date === '2026-10-01' && game.home === 'SJS');
@@ -119,11 +128,11 @@ function startMockNhl(mode, clock) {
   return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server)));
 }
 
-// ── one updater invocation, exactly as the workflow makes it ──────────────────
+// ── one workflow run: catch-up.js through today in Eastern time ───────────────
 
-function runUpdater(dateArg, env) {
+function runWorkflow(dateArg, env) {
   return new Promise((resolve, reject) => {
-    const p = spawn(process.execPath, [UPDATER, dateArg], { env, stdio: ['ignore', 'ignore', 'pipe'] });
+    const p = spawn(process.execPath, [CATCH_UP, dateArg], { env, stdio: ['ignore', 'ignore', 'pipe'] });
     let err = '';
     p.stderr.on('data', d => err += d);
     p.on('exit', code => code === 0 ? resolve() : reject(new Error(`updater exit ${code}: ${err}`)));
@@ -157,13 +166,10 @@ async function simulate(mode) {
   };
 
   try {
-    // The workflow's crons: 04, 07, 10, 13 UTC, each running the updater for
-    // the UTC date of yesterday, then for today in Eastern time.
     for (let d = SIM_START; d <= SIM_END; d = addDays(d, 1)) {
-      for (const h of [4, 7, 10, 13]) {
+      for (const h of runHours(mode, d)) {
         clock.now = at(d, h);
-        await runUpdater(utcDate(clock.now - 86400000), env);
-        await runUpdater(etDate(clock.now), env);
+        await runWorkflow(etDate(clock.now), env);
       }
     }
     return JSON.parse(fs.readFileSync(statePath, 'utf8'));
@@ -187,7 +193,7 @@ const fmt = o => `${o.days}d ${o.reigns}R ${o.wins}W-${o.losses}L`;
 
 (async () => {
   const results = {};
-  for (const mode of ['real', 'prompt', 'late']) {
+  for (const mode of ['real', 'prompt', 'late', 'dropped']) {
     console.log(`\nMODE: ${mode}`);
     const state = await simulate(mode);
     const { players, teams } = summarize(state);
@@ -215,6 +221,7 @@ const fmt = o => `${o.days}d ${o.reigns}R ${o.wins}W-${o.losses}L`;
   const same = (a, b) => JSON.stringify(results[a]) === JSON.stringify(results[b]);
   check('real and prompt timing agree', same('real', 'prompt'));
   check('late and prompt timing agree', same('late', 'prompt'));
+  check('dropped runs and prompt timing agree', same('dropped', 'prompt'));
 
   console.log(`\n${failures === 0 ? 'ALL CHECKS PASSED' : failures + ' CHECK(S) FAILED'}`);
   process.exit(failures ? 1 : 0);

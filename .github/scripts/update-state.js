@@ -116,11 +116,14 @@ async function main() {
   // Find a FINAL game featuring the champion
   // gameType 2 is the regular season. 1 is preseason and 3 is playoffs — neither
   // counts as a title defense, and the schedule endpoint serves all three identically.
+  // Only games on the date being run: the schedule covers a week ahead, and a
+  // game from later in it must wait until the days before it are credited.
+  // catch-up.js runs every date in turn.
   const champGame = games.find(g => {
     const teams = [g.awayTeam?.abbrev, g.homeTeam?.abbrev];
     const isFinal = ['OFF', 'FINAL'].includes(g.gameState);
     const isRegularSeason = g.gameType === 2;
-    return teams.includes(champion) && isFinal && isRegularSeason;
+    return g.date === today() && teams.includes(champion) && isFinal && isRegularSeason;
   });
 
   if (!champGame) {

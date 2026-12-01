@@ -39,14 +39,13 @@ The Worker lives outside this repo. If it ever goes away, the "Next Game" box an
 
 ## How updates work after setup
 
-The workflow runs automatically at:
-- 11pm ET (catches late West Coast games finishing)
-- 2am ET (catches any overtime games)
-- 5am ET (backup)
-- 8am ET (morning check)
+The workflow is scheduled for 11pm, 2am, 5am, 8am, 11am and 2pm ET. GitHub
+often starts scheduled runs hours late and sometimes skips them, so each run
+(`catch-up.js`) works through every date since the last logged game, oldest
+first. A late or skipped run never loses a game.
 
-When it runs:
-1. Checks today's NHL schedule for a game involving the current champion
+For each date:
+1. Checks that day's NHL schedule for a game involving the current champion
 2. If the game is final — updates `state.json`:
    - Adds the game to the log
    - Updates wins/losses/days for the champion team
@@ -162,7 +161,7 @@ each suite, then stops both. It needs `worker/.dev.vars` to supply
 
 | Suite | Covers |
 | --- | --- |
-| `updater` | the cup bot: replays the season on the real cron schedule and checks every count, whatever time games finish |
+| `updater` | the cup bot: replays the season on the real cron schedule and checks every count, whatever time games finish and even when GitHub skips runs |
 | `auth` | the password gate, brute-force cutoff, player vs admin, HTTP endpoints |
 | `signout` | that signing out revokes the role on the server, not just in the page |
 | `adminbots` | only an admin may seat a bot, in any room |

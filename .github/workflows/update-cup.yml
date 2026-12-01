@@ -2,9 +2,10 @@ name: Update Cup State
 
 on:
   schedule:
-    # Runs at 2am, 5am, 8am, and 11pm ET (covers end of most games)
-    - cron: '0 7,10,13 * * *'   # 2am, 5am, 8am ET  (UTC offset -5)
-    - cron: '0 4 * * *'          # 11pm ET previous day
+    # 11pm, 2am, 5am, 8am, 11am and 2pm ET. GitHub runs scheduled workflows
+    # hours late and skips some, busiest on the hour, so these sit at :17 and
+    # catch-up.js makes a late or skipped run harmless.
+    - cron: '17 4,7,10,13,16,19 * * *'
   workflow_dispatch:              # allow manual trigger from GitHub UI
 
 env:
@@ -25,11 +26,8 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Run updater (yesterday, for late-finishing games)
-        run: node .github/scripts/update-state.js $(date -d 'yesterday' '+%Y-%m-%d' --utc)
-
-      - name: Run updater (today)
-        run: node .github/scripts/update-state.js
+      - name: Run updater for every day since the last logged game
+        run: node .github/scripts/catch-up.js
 
       - name: Commit updated state if changed
         run: |
