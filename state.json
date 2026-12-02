@@ -2,7 +2,7 @@
   "champion": "CHI",
   "startingChampion": "CAR",
   "lastUpdated": "2026-11-30",
-  "lastDayTick": "2026-12-01",
+  "lastDayTick": "2026-12-02",
   "season": "2026-27",
   "seasonEndDate": "2027-04-10",
   "seasonOver": false,
@@ -255,7 +255,7 @@
     },
     {
       "name": "Justin",
-      "days": 17,
+      "days": 18,
       "reigns": 4,
       "wins": 9,
       "losses": 7,
@@ -317,7 +317,7 @@
         },
         {
           "abbr": "CHI",
-          "days": 13,
+          "days": 14,
           "reigns": 2,
           "wins": 7,
           "losses": 2,
