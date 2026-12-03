@@ -39,10 +39,29 @@ The Worker lives outside this repo. If it ever goes away, the "Next Game" box an
 
 ## How updates work after setup
 
-The workflow is scheduled for 11pm, 2am, 5am, 8am, 11am and 2pm ET. GitHub
-often starts scheduled runs hours late and sometimes skips them, so each run
-(`catch-up.js`) works through every date since the last logged game, oldest
-first. A late or skipped run never loses a game.
+The bot runs at 11pm, 2am, 5am, 8am, 11am and 2pm ET. GitHub starts its own
+scheduled runs hours late and skips many, so a small Cloudflare worker,
+`isc-cron` (`worker/src/cron.js`), starts the workflow on time at those hours
+instead; the workflow's own schedule stays as a backup, and the two queue
+rather than overlap. Each run (`catch-up.js`) also works through every date
+since the last logged game, oldest first, so even a skipped run never loses a
+game.
+
+### The scheduler worker
+
+It needs a GitHub token that can start the workflow. Create a fine-grained
+token at GitHub → Settings → Developer settings → Fine-grained tokens:
+repository access **only rc0923/in-season-cu**, permission **Actions: Read and
+write**, nothing else, expiring after the season ends. Then, from `worker/`:
+
+```bash
+npx wrangler secret put GITHUB_TOKEN -c cron.jsonc   # paste the token when asked
+npm run deploy:cron
+```
+
+`npm run tail:cron` shows each dispatch live. When the token expires, the
+trigger shows errors in the Cloudflare dashboard and the bot falls back to
+GitHub's slow schedule; make a new token and run the `secret put` line again.
 
 For each date:
 1. Checks that day's NHL schedule for a game involving the current champion
@@ -162,6 +181,7 @@ each suite, then stops both. It needs `worker/.dev.vars` to supply
 | Suite | Covers |
 | --- | --- |
 | `updater` | the cup bot: replays the season on the real cron schedule and checks every count, whatever time games finish and even when GitHub skips runs |
+| `cron` | the scheduler worker: fires its Cron Trigger against a mock GitHub and checks the dispatch request, and that a refused one is reported |
 | `auth` | the password gate, brute-force cutoff, player vs admin, HTTP endpoints |
 | `signout` | that signing out revokes the role on the server, not just in the page |
 | `adminbots` | only an admin may seat a bot, in any room |

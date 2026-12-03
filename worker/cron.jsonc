@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "isc-cron",
+  "main": "src/cron.js",
+  "compatibility_date": "2026-08-22",
+
+  // No HTTP surface at all: this worker only runs on its schedule.
+  "workers_dev": false,
+  "preview_urls": false,
+
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+
+  // 11pm, 2am, 5am, 8am, 11am and 2pm ET, the same times as the workflow's own
+  // schedule, which Cloudflare (unlike GitHub) actually keeps. One expression,
+  // since the free plan allows five Cron Triggers per account.
+  "triggers": {
+    "crons": ["17 4,7,10,13,16,19 * * *"]
+  },
+
+  "vars": {
+    "GITHUB_API": "https://api.github.com",
+    "REPO": "rc0923/in-season-cu",
+    "WORKFLOW": "update-cup.yml"
+  }
+
+  // GITHUB_TOKEN is a secret, not a var. Set it once with:
+  //   npx wrangler secret put GITHUB_TOKEN -c cron.jsonc
+}

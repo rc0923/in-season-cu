@@ -6,7 +6,13 @@ on:
     # hours late and skips some, busiest on the hour, so these sit at :17 and
     # catch-up.js makes a late or skipped run harmless.
     - cron: '17 4,7,10,13,16,19 * * *'
-  workflow_dispatch:              # allow manual trigger from GitHub UI
+  workflow_dispatch:              # manual trigger, and the isc-cron worker's
+
+# The isc-cron worker and this schedule can both start a run; queue them so
+# two runs never commit at once.
+concurrency:
+  group: update-cup
+  cancel-in-progress: false
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -38,5 +44,6 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "chore: auto-update cup state $(date -u '+%Y-%m-%d %H:%M UTC')"
+            git pull --rebase --quiet
             git push
           fi

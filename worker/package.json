@@ -8,7 +8,9 @@
     "deploy": "wrangler deploy",
     "tail": "wrangler tail",
     "verify": "node verify.js",
-    "test": "node test/run.js"
+    "test": "node test/run.js",
+    "deploy:cron": "wrangler deploy -c cron.jsonc",
+    "tail:cron": "wrangler tail -c cron.jsonc"
   },
   "devDependencies": {
     "jsdom": "^30.0.1",
