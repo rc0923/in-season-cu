@@ -1,7 +1,7 @@
 {
-  "champion": "CHI",
+  "champion": "NSH",
   "startingChampion": "CAR",
-  "lastUpdated": "2026-11-30",
+  "lastUpdated": "2026-12-03",
   "lastDayTick": "2026-12-03",
   "season": "2026-27",
   "seasonEndDate": "2027-04-10",
@@ -174,8 +174,8 @@
     {
       "name": "Rob",
       "days": 23,
-      "reigns": 4,
-      "wins": 10,
+      "reigns": 5,
+      "wins": 11,
       "losses": 11,
       "streak": 4,
       "teams": [
@@ -245,11 +245,11 @@
         {
           "abbr": "NSH",
           "days": 2,
-          "reigns": 1,
-          "wins": 1,
+          "reigns": 2,
+          "wins": 2,
           "losses": 1,
           "longestStreak": 0,
-          "currentStreak": 0
+          "currentStreak": 1
         }
       ]
     },
@@ -258,7 +258,7 @@
       "days": 19,
       "reigns": 4,
       "wins": 9,
-      "losses": 7,
+      "losses": 8,
       "streak": 5,
       "teams": [
         {
@@ -320,9 +320,9 @@
           "days": 15,
           "reigns": 2,
           "wins": 7,
-          "losses": 2,
+          "losses": 3,
           "longestStreak": 5,
-          "currentStreak": 5
+          "currentStreak": 0
         },
         {
           "abbr": "CGY",
@@ -584,6 +584,14 @@
       "home": "WPG",
       "score": "3-2",
       "nhlGameId": "2026020434"
+    },
+    {
+      "num": 32,
+      "date": "2026-12-03",
+      "visitor": "CHI",
+      "home": "NSH",
+      "score": "0-6",
+      "nhlGameId": "2026020454"
     }
   ]
 }
