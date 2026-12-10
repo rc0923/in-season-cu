@@ -2,14 +2,14 @@
   "champion": "CBJ",
   "startingChampion": "CAR",
   "lastUpdated": "2026-12-07",
-  "lastDayTick": "2026-12-09",
+  "lastDayTick": "2026-12-10",
   "season": "2026-27",
   "seasonEndDate": "2027-04-10",
   "seasonOver": false,
   "players": [
     {
       "name": "Brendan",
-      "days": 17,
+      "days": 18,
       "reigns": 7,
       "wins": 10,
       "losses": 8,
@@ -62,7 +62,7 @@
         },
         {
           "abbr": "CBJ",
-          "days": 7,
+          "days": 8,
           "reigns": 2,
           "wins": 4,
           "losses": 1,
