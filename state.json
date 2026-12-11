@@ -1,7 +1,7 @@
 {
   "champion": "CBJ",
   "startingChampion": "CAR",
-  "lastUpdated": "2026-12-07",
+  "lastUpdated": "2026-12-10",
   "lastDayTick": "2026-12-10",
   "season": "2026-27",
   "seasonEndDate": "2027-04-10",
@@ -11,9 +11,9 @@
       "name": "Brendan",
       "days": 18,
       "reigns": 7,
-      "wins": 10,
-      "losses": 8,
-      "streak": 2,
+      "wins": 11,
+      "losses": 9,
+      "streak": 3,
       "teams": [
         {
           "abbr": "CAR",
@@ -29,7 +29,7 @@
           "days": 2,
           "reigns": 1,
           "wins": 1,
-          "losses": 2,
+          "losses": 3,
           "longestStreak": 0,
           "currentStreak": 0
         },
@@ -64,10 +64,10 @@
           "abbr": "CBJ",
           "days": 8,
           "reigns": 2,
-          "wins": 4,
+          "wins": 5,
           "losses": 1,
-          "longestStreak": 2,
-          "currentStreak": 2
+          "longestStreak": 3,
+          "currentStreak": 3
         },
         {
           "abbr": "DET",
@@ -608,6 +608,14 @@
       "home": "TBL",
       "score": "3-2",
       "nhlGameId": "2026020483"
+    },
+    {
+      "num": 35,
+      "date": "2026-12-10",
+      "visitor": "MIN",
+      "home": "CBJ",
+      "score": "4-7",
+      "nhlGameId": "2026020505"
     }
   ]
 }
