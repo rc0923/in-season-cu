@@ -2,14 +2,14 @@
   "champion": "MTL",
   "startingChampion": "CAR",
   "lastUpdated": "2026-12-14",
-  "lastDayTick": "2026-12-16",
+  "lastDayTick": "2026-12-17",
   "season": "2026-27",
   "seasonEndDate": "2027-04-10",
   "seasonOver": false,
   "players": [
     {
       "name": "Brendan",
-      "days": 24,
+      "days": 25,
       "reigns": 8,
       "wins": 13,
       "losses": 10,
@@ -35,7 +35,7 @@
         },
         {
           "abbr": "MTL",
-          "days": 4,
+          "days": 5,
           "reigns": 1,
           "wins": 2,
           "losses": 0,
