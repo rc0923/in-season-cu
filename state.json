@@ -1,7 +1,7 @@
 {
-  "champion": "MTL",
+  "champion": "BUF",
   "startingChampion": "CAR",
-  "lastUpdated": "2026-12-14",
+  "lastUpdated": "2026-12-18",
   "lastDayTick": "2026-12-18",
   "season": "2026-27",
   "seasonEndDate": "2027-04-10",
@@ -12,7 +12,7 @@
       "days": 26,
       "reigns": 8,
       "wins": 13,
-      "losses": 10,
+      "losses": 11,
       "streak": 3,
       "teams": [
         {
@@ -38,9 +38,9 @@
           "days": 6,
           "reigns": 1,
           "wins": 2,
-          "losses": 0,
+          "losses": 1,
           "longestStreak": 2,
-          "currentStreak": 2
+          "currentStreak": 0
         },
         {
           "abbr": "NJD",
@@ -256,8 +256,8 @@
     {
       "name": "Justin",
       "days": 19,
-      "reigns": 4,
-      "wins": 9,
+      "reigns": 5,
+      "wins": 10,
       "losses": 9,
       "streak": 5,
       "teams": [
@@ -291,11 +291,11 @@
         {
           "abbr": "BUF",
           "days": 2,
-          "reigns": 1,
-          "wins": 1,
+          "reigns": 2,
+          "wins": 2,
           "losses": 2,
           "longestStreak": 0,
-          "currentStreak": 0
+          "currentStreak": 1
         },
         {
           "abbr": "LAK",
@@ -632,6 +632,14 @@
       "home": "MTL",
       "score": "1-4",
       "nhlGameId": "2026020533"
+    },
+    {
+      "num": 38,
+      "date": "2026-12-18",
+      "visitor": "MTL",
+      "home": "BUF",
+      "score": "3-4",
+      "nhlGameId": "2026020559"
     }
   ]
 }
