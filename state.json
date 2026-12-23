@@ -1,7 +1,7 @@
 {
   "champion": "BUF",
   "startingChampion": "CAR",
-  "lastUpdated": "2026-12-20",
+  "lastUpdated": "2026-12-22",
   "lastDayTick": "2026-12-22",
   "season": "2026-27",
   "seasonEndDate": "2027-04-10",
@@ -94,7 +94,7 @@
       "days": 10,
       "reigns": 3,
       "wins": 4,
-      "losses": 6,
+      "losses": 7,
       "streak": 2,
       "teams": [
         {
@@ -156,7 +156,7 @@
           "days": 3,
           "reigns": 1,
           "wins": 1,
-          "losses": 1,
+          "losses": 2,
           "longestStreak": 0,
           "currentStreak": 0
         },
@@ -257,7 +257,7 @@
       "name": "Justin",
       "days": 23,
       "reigns": 5,
-      "wins": 11,
+      "wins": 12,
       "losses": 10,
       "streak": 5,
       "teams": [
@@ -292,10 +292,10 @@
           "abbr": "BUF",
           "days": 6,
           "reigns": 2,
-          "wins": 3,
+          "wins": 4,
           "losses": 2,
-          "longestStreak": 2,
-          "currentStreak": 2
+          "longestStreak": 3,
+          "currentStreak": 3
         },
         {
           "abbr": "LAK",
@@ -648,6 +648,14 @@
       "home": "BUF",
       "score": "2-5",
       "nhlGameId": "2026020579"
+    },
+    {
+      "num": 40,
+      "date": "2026-12-22",
+      "visitor": "BUF",
+      "home": "PIT",
+      "score": "4-3",
+      "nhlGameId": "2026020593"
     }
   ]
 }
