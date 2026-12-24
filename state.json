@@ -2,7 +2,7 @@
   "champion": "BUF",
   "startingChampion": "CAR",
   "lastUpdated": "2026-12-22",
-  "lastDayTick": "2026-12-23",
+  "lastDayTick": "2026-12-24",
   "season": "2026-27",
   "seasonEndDate": "2027-04-10",
   "seasonOver": false,
@@ -255,7 +255,7 @@
     },
     {
       "name": "Justin",
-      "days": 24,
+      "days": 25,
       "reigns": 5,
       "wins": 12,
       "losses": 10,
@@ -290,7 +290,7 @@
         },
         {
           "abbr": "BUF",
-          "days": 7,
+          "days": 8,
           "reigns": 2,
           "wins": 4,
           "losses": 2,
