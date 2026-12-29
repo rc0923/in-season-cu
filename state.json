@@ -2,14 +2,14 @@
   "champion": "DET",
   "startingChampion": "CAR",
   "lastUpdated": "2026-12-28",
-  "lastDayTick": "2026-12-28",
+  "lastDayTick": "2026-12-29",
   "season": "2026-27",
   "seasonEndDate": "2027-04-10",
   "seasonOver": false,
   "players": [
     {
       "name": "Brendan",
-      "days": 26,
+      "days": 27,
       "reigns": 9,
       "wins": 14,
       "losses": 12,
@@ -71,7 +71,7 @@
         },
         {
           "abbr": "DET",
-          "days": 0,
+          "days": 1,
           "reigns": 1,
           "wins": 1,
           "losses": 0,
