@@ -1,7 +1,7 @@
 {
-  "champion": "BUF",
+  "champion": "DET",
   "startingChampion": "CAR",
-  "lastUpdated": "2026-12-26",
+  "lastUpdated": "2026-12-28",
   "lastDayTick": "2026-12-28",
   "season": "2026-27",
   "seasonEndDate": "2027-04-10",
@@ -10,8 +10,8 @@
     {
       "name": "Brendan",
       "days": 26,
-      "reigns": 8,
-      "wins": 13,
+      "reigns": 9,
+      "wins": 14,
       "losses": 12,
       "streak": 3,
       "teams": [
@@ -72,11 +72,11 @@
         {
           "abbr": "DET",
           "days": 0,
-          "reigns": 0,
-          "wins": 0,
+          "reigns": 1,
+          "wins": 1,
           "losses": 0,
           "longestStreak": 0,
-          "currentStreak": 0
+          "currentStreak": 1
         },
         {
           "abbr": "VAN",
@@ -258,7 +258,7 @@
       "days": 29,
       "reigns": 5,
       "wins": 13,
-      "losses": 10,
+      "losses": 11,
       "streak": 5,
       "teams": [
         {
@@ -293,9 +293,9 @@
           "days": 12,
           "reigns": 2,
           "wins": 5,
-          "losses": 2,
+          "losses": 3,
           "longestStreak": 4,
-          "currentStreak": 4
+          "currentStreak": 0
         },
         {
           "abbr": "LAK",
@@ -664,6 +664,14 @@
       "home": "BUF",
       "score": "1-5",
       "nhlGameId": "2026020603"
+    },
+    {
+      "num": 42,
+      "date": "2026-12-28",
+      "visitor": "DET",
+      "home": "BUF",
+      "score": "6-2",
+      "nhlGameId": "2026020620"
     }
   ]
 }
