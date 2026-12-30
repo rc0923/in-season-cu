@@ -1,7 +1,7 @@
 {
-  "champion": "DET",
+  "champion": "NYR",
   "startingChampion": "CAR",
-  "lastUpdated": "2026-12-28",
+  "lastUpdated": "2026-12-29",
   "lastDayTick": "2026-12-29",
   "season": "2026-27",
   "seasonEndDate": "2027-04-10",
@@ -12,7 +12,7 @@
       "days": 27,
       "reigns": 9,
       "wins": 14,
-      "losses": 12,
+      "losses": 13,
       "streak": 3,
       "teams": [
         {
@@ -74,9 +74,9 @@
           "days": 1,
           "reigns": 1,
           "wins": 1,
-          "losses": 0,
+          "losses": 1,
           "longestStreak": 0,
-          "currentStreak": 1
+          "currentStreak": 0
         },
         {
           "abbr": "VAN",
@@ -174,8 +174,8 @@
     {
       "name": "Rob",
       "days": 25,
-      "reigns": 5,
-      "wins": 11,
+      "reigns": 6,
+      "wins": 12,
       "losses": 12,
       "streak": 4,
       "teams": [
@@ -200,11 +200,11 @@
         {
           "abbr": "NYR",
           "days": 0,
-          "reigns": 0,
-          "wins": 0,
+          "reigns": 1,
+          "wins": 1,
           "losses": 1,
           "longestStreak": 0,
-          "currentStreak": 0
+          "currentStreak": 1
         },
         {
           "abbr": "BOS",
@@ -672,6 +672,14 @@
       "home": "BUF",
       "score": "6-2",
       "nhlGameId": "2026020620"
+    },
+    {
+      "num": 43,
+      "date": "2026-12-29",
+      "visitor": "DET",
+      "home": "NYR",
+      "score": "4-5",
+      "nhlGameId": "2026020629"
     }
   ]
 }
