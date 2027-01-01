@@ -1,8 +1,8 @@
 {
   "champion": "NYR",
   "startingChampion": "CAR",
-  "lastUpdated": "2026-12-29",
-  "lastDayTick": "2026-12-31",
+  "lastUpdated": "2026-12-31",
+  "lastDayTick": "2027-01-01",
   "season": "2026-27",
   "seasonEndDate": "2027-04-10",
   "seasonOver": false,
@@ -173,10 +173,10 @@
     },
     {
       "name": "Rob",
-      "days": 27,
+      "days": 28,
       "reigns": 6,
-      "wins": 12,
-      "losses": 12,
+      "wins": 13,
+      "losses": 13,
       "streak": 4,
       "teams": [
         {
@@ -193,18 +193,18 @@
           "days": 15,
           "reigns": 2,
           "wins": 6,
-          "losses": 3,
+          "losses": 4,
           "longestStreak": 4,
           "currentStreak": 0
         },
         {
           "abbr": "NYR",
-          "days": 2,
+          "days": 3,
           "reigns": 1,
-          "wins": 1,
+          "wins": 2,
           "losses": 1,
-          "longestStreak": 0,
-          "currentStreak": 1
+          "longestStreak": 2,
+          "currentStreak": 2
         },
         {
           "abbr": "BOS",
@@ -680,6 +680,14 @@
       "home": "NYR",
       "score": "4-5",
       "nhlGameId": "2026020629"
+    },
+    {
+      "num": 44,
+      "date": "2026-12-31",
+      "visitor": "NYR",
+      "home": "DAL",
+      "score": "5-4",
+      "nhlGameId": "2026020649"
     }
   ]
 }
