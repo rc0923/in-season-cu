@@ -2,7 +2,7 @@
   "champion": "NYR",
   "startingChampion": "CAR",
   "lastUpdated": "2026-12-31",
-  "lastDayTick": "2027-01-01",
+  "lastDayTick": "2027-01-02",
   "season": "2026-27",
   "seasonEndDate": "2027-04-10",
   "seasonOver": false,
@@ -173,7 +173,7 @@
     },
     {
       "name": "Rob",
-      "days": 28,
+      "days": 29,
       "reigns": 6,
       "wins": 13,
       "losses": 13,
@@ -199,7 +199,7 @@
         },
         {
           "abbr": "NYR",
-          "days": 3,
+          "days": 4,
           "reigns": 1,
           "wins": 2,
           "losses": 1,
